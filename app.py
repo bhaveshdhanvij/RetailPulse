@@ -17,7 +17,7 @@ from analytics import (
     get_top_products,
     load_etl_summary,
 )
-from etl import DB_PATH, DataIngestionError, run_etl
+from etl import DataIngestionError, database_is_ready, run_etl
 
 BLUE_PALETTE = ["#1E3A8A", "#2563EB", "#3B82F6", "#60A5FA", "#93C5FD", "#BFDBFE"]
 
@@ -105,9 +105,9 @@ def _apply_blue_theme(fig: go.Figure, height: int = 380) -> go.Figure:
 
 
 def _ensure_database_ready() -> dict | None:
-    """Run ETL automatically if DuckDB database does not yet exist."""
-    if not DB_PATH.exists():
-        with st.spinner("Initializing DuckDB database from Online Retail.xlsx..."):
+    """Download dataset if missing and run ETL if DuckDB or fact_sales is not ready."""
+    if not database_is_ready():
+        with st.spinner("Preparing UCI Online Retail dataset and DuckDB database..."):
             return run_etl()
     return load_etl_summary()
 
