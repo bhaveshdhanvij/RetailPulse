@@ -1,5 +1,7 @@
 # RetailPulse – Retail Sales and Customer Analytics Dashboard
 
+**Live App:** [RetailPulse on Streamlit](https://retail-pulse-1.streamlit.app/)
+
 ## Project Overview
 RetailPulse is a minimal data analytics capstone project built on the official UCI Online Retail dataset (`data/raw/Online Retail.xlsx`). It ingests and cleans raw retail transactions using Pandas, stores the cleaned records in a local DuckDB database (`fact_sales` table), runs SQL analytics and rule-based RFM customer segmentation, and presents insights in a Streamlit + Plotly dashboard.
 
