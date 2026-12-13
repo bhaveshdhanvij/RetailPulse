@@ -1,0 +1,18 @@
+{
+  "source_file": "data\\raw\\Online Retail.xlsx",
+  "last_run_utc": "2026-12-13 12:17:43 UTC",
+  "raw_records": 541909,
+  "cleaned_records": 392692,
+  "removed_records": 149217,
+  "retention_rate_pct": 72.46,
+  "breakdown": {
+    "duplicates_removed": 5268,
+    "missing_values_removed": 135037,
+    "cancelled_invoices_removed": 8872,
+    "invalid_quantity_or_price_removed": 40,
+    "invalid_dates_removed": 0
+  },
+  "date_min": "2010-12-01",
+  "date_max": "2011-12-09",
+  "duckdb_loaded_records": 392692
+}
